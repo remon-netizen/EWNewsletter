@@ -1,0 +1,11 @@
+{%- comment -%} Colour-code confidence tags and set off source lines. Input: include.html {%- endcomment -%}
+{%- assign out = include.html
+  | replace: '<span class="tag">confirmed</span>', '<span class="tag tag-confirmed">confirmed</span>'
+  | replace: '<span class="tag">reported</span>', '<span class="tag tag-reported">reported</span>'
+  | replace: '<span class="tag">claimed</span>', '<span class="tag tag-claimed">claimed</span>'
+  | replace: '</span>
+Sources: ', '</span><br><span class="src-label">Sources</span> '
+  | replace: '</span>
+Source: ', '</span><br><span class="src-label">Source</span> '
+-%}
+{{ out }}

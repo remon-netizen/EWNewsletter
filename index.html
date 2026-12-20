@@ -1,13 +1,49 @@
 ---
 layout: default
 ---
-<p class="lede">{{ site.description }}</p>
-<ul class="issues">
-{% for post in site.posts %}
-  <li>
-    <span class="date">{{ post.date | date: "%d %b %Y" }}</span>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <p>{{ post.summary }}</p>
-  </li>
-{% endfor %}
-</ul>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Daily open-source digest</p>
+    <h1 class="display">The spectrum fight over Ukraine, <em>every morning.</em></h1>
+    <p class="lede">Electronic warfare, jamming, GNSS spoofing, drone EW, SIGINT and directed energy in the Russia-Ukraine war. Every item is sourced and tagged by confidence.</p>
+    <ul class="topics">
+      <li>Electronic warfare</li><li>GNSS jamming &amp; spoofing</li><li>Drone &amp; counter-drone EW</li><li>Satcom</li><li>SIGINT</li><li>Directed energy</li>
+    </ul>
+  </div>
+</section>
+
+{%- assign latest = site.posts.first -%}
+{%- if latest -%}
+<section class="wrap">
+  <p class="section-label">Latest issue</p>
+  <a class="feature" href="{{ latest.url | relative_url }}">
+    <div class="feature-meta">
+      <span class="issue-no">Issue {{ latest.issue | prepend: '00' | slice: -3, 3 }}</span>
+      <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%A %-d %B %Y" }}</time>
+    </div>
+    <h2>{{ latest.title }}</h2>
+    <p>{{ latest.summary }}</p>
+    {% include confidence.html post=latest %}
+    <span class="cta">Read the briefing →</span>
+  </a>
+</section>
+{%- endif -%}
+
+{%- if site.posts.size > 1 -%}
+<section class="wrap">
+  <p class="section-label">Archive</p>
+  <div class="cards">
+  {%- for post in site.posts offset: 1 -%}
+    <a class="card" href="{{ post.url | relative_url }}">
+      <div class="feature-meta">
+        <span class="issue-no">#{{ post.issue | prepend: '00' | slice: -3, 3 }}</span>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+      </div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.summary | truncate: 180 }}</p>
+      {% include confidence.html post=post %}
+    </a>
+  {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
