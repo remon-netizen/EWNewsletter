@@ -1,0 +1,44 @@
+# Sources monitored for EMO Watch. Rendered as tiles on /sources/.
+- category: Analysis and think tanks
+  slug: analysis
+  blurb: Daily campaign assessments and deeper studies of Russian and Ukrainian EW.
+  items:
+    - {name: "ISW / Critical Threats", url: "https://www.criticalthreats.org/", note: "Daily Russian offensive campaign assessments"}
+    - {name: "RUSI", url: "https://www.rusi.org/", note: "UK defence think tank, EW and drone studies"}
+    - {name: "CSIS", url: "https://www.csis.org/", note: "US strategy and technology analysis"}
+    - {name: "CEPA", url: "https://cepa.org/", note: "Central and Eastern Europe security"}
+    - {name: "Atlantic Council UkraineAlert", url: "https://www.atlanticcouncil.org/category/blogs/ukrainealert/", note: "Commentary on the war"}
+- category: Defence press
+  slug: press
+  blurb: Specialist reporting on systems, procurement and the technical fight.
+  items:
+    - {name: "Defense Express", url: "https://en.defence-ua.com/", note: "Ukrainian defence technology news"}
+    - {name: "Militarnyi", url: "https://militarnyi.com/en/", note: "Ukrainian military news"}
+    - {name: "Defense News", url: "https://www.defensenews.com/", note: "International defence reporting"}
+    - {name: "The War Zone", url: "https://www.twz.com/", note: "In-depth military technology coverage"}
+    - {name: "Breaking Defense", url: "https://breakingdefense.com/", note: "Defence industry and policy"}
+- category: Ukrainian and independent news
+  slug: news
+  blurb: Fast reporting on strikes, official claims and frontline developments.
+  items:
+    - {name: "Kyiv Independent", url: "https://kyivindependent.com/", note: "English-language Ukrainian news"}
+    - {name: "Kyiv Post", url: "https://www.kyivpost.com/", note: "English-language Ukrainian news"}
+    - {name: "Ukrainska Pravda", url: "https://www.pravda.com.ua/eng/", note: "Ukrainian news"}
+    - {name: "The Insider", url: "https://theins.press/en", note: "Independent Russian investigative outlet"}
+- category: GNSS interference data
+  slug: gnss
+  blurb: Maps and data on GPS jamming and spoofing across the region.
+  items:
+    - {name: "GPSJam", url: "https://gpsjam.org/", note: "Daily GNSS interference map from ADS-B data"}
+    - {name: "Flightradar24 GPS jamming map", url: "https://www.flightradar24.com/data/gps-jamming", note: "Aircraft navigation integrity map"}
+    - {name: "GPS World", url: "https://www.gpsworld.com/", note: "GNSS industry news"}
+- category: Equipment losses
+  slug: losses
+  blurb: Visually confirmed losses, including EW and radar systems.
+  items:
+    - {name: "Oryx", url: "https://www.oryxspioenkop.com/", note: "EW and radar loss lists"}
+- category: Practitioners
+  slug: people
+  blurb: Specialists whose public commentary is tracked.
+  items:
+    - {name: "Serhii “Flash” Beskrestnov", note: "Ukrainian EW specialist, adviser on drones and EW"}
