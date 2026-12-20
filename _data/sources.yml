@@ -1,7 +1,7 @@
 # Sources monitored for EMO Watch. Rendered as tiles on /sources/.
 - category: Analysis and think tanks
   slug: analysis
-  blurb: Daily campaign assessments and deeper studies of Russian and Ukrainian EW.
+  blurb: Campaign assessments and deeper studies of EW, in Ukraine and beyond.
   items:
     - {name: "ISW / Critical Threats", url: "https://www.criticalthreats.org/", note: "Daily Russian offensive campaign assessments"}
     - {name: "RUSI", url: "https://www.rusi.org/", note: "UK defence think tank, EW and drone studies"}
@@ -29,13 +29,23 @@
     - {name: "The Insider", url: "https://theins.press/en", note: "Independent Russian investigative outlet"}
 - category: GNSS interference data
   slug: gnss
-  blurb: Maps and data on GPS jamming and spoofing across the region.
+  blurb: Maps and data on GPS jamming and spoofing worldwide.
   items:
     - {name: "GPSJam", url: "https://gpsjam.org/", note: "Daily GNSS interference map from ADS-B data"}
     - {name: "Flightradar24 GPS jamming map", url: "https://www.flightradar24.com/data/gps-jamming", note: "Aircraft navigation integrity map"}
     - {name: "V4RDE", url: "https://v4rde.io/", note: "Maritime intelligence, Baltic GNSS jamming analysis"}
     - {name: "ItaMilRadar", note: "OSINT project mapping GNSS interference from AirNav Radar data"}
     - {name: "GPS World", url: "https://www.gpsworld.com/", note: "GNSS industry news"}
+- category: Global EW and spectrum
+  slug: global
+  blurb: Electromagnetic operations beyond Ukraine, worldwide.
+  items:
+    - {name: "Journal of Electromagnetic Dominance (AOC)", url: "https://www.crows.org/", note: "Association of Old Crows, EW and spectrum operations"}
+    - {name: "C4ISRNET", url: "https://www.c4isrnet.com/", note: "Electronic warfare, C4ISR and spectrum news"}
+    - {name: "Janes", url: "https://www.janes.com/", note: "Defence equipment and EW intelligence"}
+    - {name: "Inside GNSS", url: "https://insidegnss.com/", note: "GNSS resilience, jamming and spoofing"}
+    - {name: "Windward", url: "https://windward.ai/", note: "Maritime GNSS spoofing and jamming analysis"}
+    - {name: "OPSGROUP", url: "https://ops.group/", note: "Aviation GPS spoofing reports"}
 - category: Equipment losses
   slug: losses
   blurb: Visually confirmed losses, including EW and radar systems.

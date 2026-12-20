@@ -4,7 +4,7 @@ title: Analysis
 permalink: /analysis/
 kicker: Trend analysis
 heading: Which tactical problems keep coming back
-intro: Every item in every issue is tagged by technology, tactical problem, actor, place and named system. This page counts those tags across all issues, so trends build up as new issues come in.
+intro: Every item in every issue is tagged by theatre, technology, tactical problem, actor, place and named system. This page counts those tags across all issues, so trends build up as new issues come in.
 ---
 {%- comment -%}
   All data comes from the items: list in each issue's front matter and from _data/taxonomy.yml.
@@ -19,6 +19,14 @@ intro: Every item in every issue is tagged by technology, tactical problem, acto
   <button class="chip" data-window="90">Last 90 days</button>
   <button class="chip" data-window="30">Last 30 days</button>
   <button class="chip" data-window="7">Last 7 days</button>
+</div>
+
+<div class="an-bar an-theatre" role="toolbar" aria-label="Theatre">
+  <span class="an-bar-label">Theatre</span>
+  <button class="chip on" data-theatre="">All theatres</button>
+  {%- for t in site.data.taxonomy.theatres %}
+  <button class="chip" data-theatre="{{ t[0] }}" hidden>{{ t[1].label }}</button>
+  {%- endfor %}
 </div>
 
 <div class="stats an-stats" id="an-stats"></div>

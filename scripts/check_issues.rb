@@ -9,6 +9,7 @@ ROOT = File.expand_path('..', __dir__)
 TAX = YAML.safe_load(File.read(File.join(ROOT, '_data/taxonomy.yml'), encoding: 'UTF-8'))
 CONF = %w[confirmed reported claimed].freeze
 SKIP = ['Bottom line', 'Watch list'].freeze
+RU_SECTION = 'Russia-Ukraine war'
 errors = []
 numbers = {}
 
@@ -91,6 +92,10 @@ Dir[File.join(ROOT, '_posts/*.md')].sort.each do |path|
       err.call("#{where}: confidence should be #{b['confidence']}, as tagged in the text") unless it['confidence'] == b['confidence']
     end
     err.call("#{where}: unknown domain #{it['domain'].inspect}") unless TAX['domains'].key?(it['domain'].to_s)
+    err.call("#{where}: unknown theatre #{it['theatre'].inspect} (one key from taxonomy theatres)") unless TAX['theatres'].key?(it['theatre'].to_s)
+    if b && b['section'] == RU_SECTION && it['theatre'] != 'russia-ukraine'
+      err.call("#{where}: items under \"#{RU_SECTION}\" need theatre: russia-ukraine")
+    end
     tac = Array(it['tactics'])
     err.call("#{where}: needs 1 to 3 tactics") unless (1..3).cover?(tac.size)
     { 'tactics' => tac, 'actors' => Array(it['actors']), 'regions' => Array(it['regions']) }.each do |group, keys|

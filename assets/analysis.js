@@ -37,7 +37,7 @@
       var t = it.date ? parseDate(it.date) : NaN;
       if (isNaN(t)) t = it_t;
       ALL.push({
-        title: it.title, conf: it.confidence || '', domain: it.domain || 'other',
+        title: it.title, conf: it.confidence || '', domain: it.domain || 'other', theatre: it.theatre || 'russia-ukraine',
         tactics: arr(it.tactics), actors: arr(it.actors), regions: arr(it.regions), systems: arr(it.systems),
         t: t, issue: iss.issue, url: iss.url + (sec ? '#' + sec + '-' + seen[sec] : '')
       });
@@ -275,18 +275,28 @@
     }).join('') + '</div><p class="an-note">Items that are not tied to a place are left out.</p>' : '<p class="an-note">No placed items in this window.</p>';
   }
 
-  function render(days) {
-    var items = days ? ALL.filter(function (i) { return (NOW - i.t) / DAY < days; }) : ALL;
+  var state = { days: 0, theatre: '' };
+  function render() {
+    var days = state.days, th = state.theatre;
+    var items = ALL.filter(function (i) { return (!days || (NOW - i.t) / DAY < days) && (!th || i.theatre === th); });
     var wk = weeks(items);
     renderStats(items); renderTactics(items, wk); renderHeat(items); renderTime(items, wk);
     renderActors(items); renderSystems(items); renderRegions(items);
   }
 
-  var bar = document.querySelector('.an-bar');
-  bar.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    bar.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
-    render(+b.dataset.window);
+  /* Only offer theatres that have items, so the bar does not fill with empty choices */
+  var present = {};
+  ALL.forEach(function (i) { present[i.theatre] = true; });
+  document.querySelectorAll('[data-theatre]').forEach(function (b) { if (!b.dataset.theatre || present[b.dataset.theatre]) b.hidden = false; });
+
+  document.querySelectorAll('.an-bar').forEach(function (bar) {
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      bar.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
+      if ('window' in b.dataset) state.days = +b.dataset.window;
+      if ('theatre' in b.dataset) state.theatre = b.dataset.theatre;
+      render();
+    });
   });
-  render(0);
+  render();
 })();
