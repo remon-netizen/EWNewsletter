@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<div class="wrap">
+  <header class="page-hero">
+    <p class="live"><i></i>{{ page.kicker | default: page.title }}</p>
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+  </header>
+  {{ content }}
+</div>

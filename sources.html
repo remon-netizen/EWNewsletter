@@ -1,0 +1,38 @@
+---
+layout: wide
+title: Sources
+permalink: /sources/
+kicker: Sources
+heading: Where the news comes from
+intro: Every item in EMO Watch links to its original reporting. These are the outlets, datasets and people we check each day.
+---
+{%- assign total = 0 -%}
+{%- for g in site.data.sources -%}{%- assign total = total | plus: g.items.size -%}{%- endfor -%}
+<div class="stats">
+  <div><b>{{ total }}</b><span>sources monitored</span></div>
+  <div><b>{{ site.data.sources.size }}</b><span>categories</span></div>
+  <div><b>Daily</b><span>checked every morning</span></div>
+</div>
+
+<div class="src-grid">
+{%- for g in site.data.sources %}
+  <section class="src-tile" data-cat="{{ g.slug }}">
+    <header>
+      <span class="src-count">{{ g.items.size }}</span>
+      <h2>{{ g.category }}</h2>
+      <p>{{ g.blurb }}</p>
+    </header>
+    <ul>
+    {%- for s in g.items %}
+      <li>
+        {%- if s.url %}
+        <a href="{{ s.url }}" rel="noopener"><span class="fav">{{ s.name | slice: 0 }}</span><span class="nm"><b>{{ s.name }}</b><small>{{ s.note }}</small></span><span class="go" aria-hidden="true">↗</span></a>
+        {%- else %}
+        <div class="nolink"><span class="fav">{{ s.name | slice: 0 }}</span><span class="nm"><b>{{ s.name }}</b><small>{{ s.note }}</small></span></div>
+        {%- endif %}
+      </li>
+    {%- endfor %}
+    </ul>
+  </section>
+{%- endfor %}
+</div>
