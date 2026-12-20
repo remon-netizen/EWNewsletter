@@ -1,0 +1,81 @@
+# Controlled vocabulary for the per-item tags in each issue's front matter (items:).
+# The Analysis page counts these tags across issues, so only use the keys below.
+# Add a new key here (with a label and description) before using it in an issue.
+
+# What the item is about, technically. One per item.
+domains:
+  satcom:            { label: "Satellite comms", desc: "Starlink, Starshield, military satcom and satcom jamming" }
+  gnss:              { label: "GNSS jamming and spoofing", desc: "GPS/GLONASS/Galileo interference, spoofing, anti-jam navigation" }
+  drone-ew:          { label: "Drone EW", desc: "Jamming and protecting drone control, video and navigation links" }
+  counter-drone:     { label: "Counter-drone", desc: "Detecting and defeating drones, by EW or hard kill" }
+  missile-defence:   { label: "Missiles and air defence", desc: "EW against missiles and guided bombs, air defence radars" }
+  sigint-radar:      { label: "SIGINT and radar", desc: "Signals intelligence, direction finding, radar and emitter detection" }
+  comms:             { label: "Tactical comms", desc: "Radio, mesh and relay networks, command and control links" }
+  directed-energy:   { label: "Directed energy", desc: "Lasers and high-power microwave" }
+  industry-policy:   { label: "Industry and policy", desc: "Production, procurement, doctrine, alliances, regulation" }
+
+# The tactical problem the item bears on: the "so what" for forces in the field.
+# An item can have one to three of these.
+tactics:
+  ew-asset-targeting:
+    label: "Hunting EW and radar assets"
+    desc: "Finding and striking the enemy's jammers, radars and SIGINT sites, and hiding your own."
+  satcom-denial:
+    label: "Satcom denial at the front"
+    desc: "Loss of Starlink and other satellite links for units, drones and command posts."
+  navigation-denial:
+    label: "Navigation denial"
+    desc: "GNSS jamming and spoofing against drones, missiles, aircraft and ships, and the anti-jam answers."
+  drone-link-contest:
+    label: "Fight for drone control links"
+    desc: "Jamming FPV and reconnaissance drone links; frequency hopping, relays and mesh to keep them up."
+  ew-resistant-drones:
+    label: "EW-resistant drones"
+    desc: "Fibre-optic drones, autonomy, machine vision and multi-element antennas that make jamming less useful."
+  long-range-strike-defence:
+    label: "Defence against long-range strikes"
+    desc: "Using EW, lasers and interceptor drones against Shaheds, missiles and guided bombs."
+  emitter-signature:
+    label: "Emitter signature and detection"
+    desc: "Being found because you transmit: direction finding, emission control and signature management."
+  c2-disruption:
+    label: "Disrupting command and control"
+    desc: "Cutting or degrading communications between headquarters, units and sensors."
+  hard-kill-adoption:
+    label: "Hard kill complementing EW"
+    desc: "Lasers, guns and interceptors taking over where jamming is no longer enough."
+  nato-spillover:
+    label: "Spillover onto NATO and civilians"
+    desc: "Interference reaching civil aviation, shipping and NATO territory; grey-zone pressure."
+  adaptation-cycle:
+    label: "Adaptation and production race"
+    desc: "How fast each side fields countermeasures and scales production."
+
+# Who carries out the activity the item describes (not who reports it).
+actors:
+  russia:  { label: "Russia" }
+  ukraine: { label: "Ukraine" }
+  belarus: { label: "Belarus" }
+  nato:    { label: "NATO and allies" }
+  other:   { label: "Other or unknown" }
+
+# Where it happens. Use the most specific that fits; front-unspecified when no place is given.
+regions:
+  kharkiv:             { label: "Kharkiv" }
+  sumy:                { label: "Sumy" }
+  luhansk:             { label: "Luhansk" }
+  donetsk:             { label: "Donetsk" }
+  zaporizhzhia:        { label: "Zaporizhzhia" }
+  kherson:             { label: "Kherson" }
+  dnipropetrovsk:      { label: "Dnipropetrovsk" }
+  crimea:              { label: "Crimea" }
+  kyiv:                { label: "Kyiv" }
+  ukraine-rear:        { label: "Ukraine, rear areas" }
+  russia-border:       { label: "Kursk, Belgorod, Bryansk" }
+  russia-rear:         { label: "Russia, deep rear" }
+  black-sea:           { label: "Black Sea" }
+  belarus:             { label: "Belarus" }
+  baltic:              { label: "Baltic and Kaliningrad" }
+  nato-eastern-flank:  { label: "NATO eastern flank" }
+  front-unspecified:   { label: "Front, place not given" }
+  general:             { label: "Not place-specific" }

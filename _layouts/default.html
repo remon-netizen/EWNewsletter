@@ -24,6 +24,7 @@
       </a>
       <nav>
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'issue' %} class="on"{% endif %}>Issues</a>
+        <a href="{{ '/analysis/' | relative_url }}"{% if page.url == '/analysis/' %} class="on"{% endif %}>Analysis</a>
         <a href="{{ '/sources/' | relative_url }}"{% if page.url == '/sources/' %} class="on"{% endif %}>Sources</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="on"{% endif %}>About</a>
         <a class="rss" href="{{ '/feed.xml' | relative_url }}" title="RSS feed">

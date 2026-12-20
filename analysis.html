@@ -1,0 +1,80 @@
+---
+layout: wide
+title: Analysis
+permalink: /analysis/
+kicker: Trend analysis
+heading: Which tactical problems keep coming back
+intro: Every item in every issue is tagged by technology, tactical problem, actor, place and named system. This page counts those tags across all issues, so trends build up as new issues come in.
+---
+{%- comment -%}
+  All data comes from the items: list in each issue's front matter and from _data/taxonomy.yml.
+  The page itself is drawn by assets/analysis.js.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/analysis.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="analysis">
+<div class="an-bar" role="toolbar" aria-label="Time window">
+  <span class="an-bar-label">Window</span>
+  <button class="chip on" data-window="0">All issues</button>
+  <button class="chip" data-window="90">Last 90 days</button>
+  <button class="chip" data-window="30">Last 30 days</button>
+  <button class="chip" data-window="7">Last 7 days</button>
+</div>
+
+<div class="stats an-stats" id="an-stats"></div>
+<p class="an-baseline" id="an-baseline" hidden></p>
+
+<h2 class="section-label">Tactical problems</h2>
+<p class="an-lede">How often each tactical problem shows up in the reporting, and whether it is growing. Trend compares the last 14 days with the 14 days before.</p>
+<div class="an-tactics" id="an-tactics"></div>
+
+<h2 class="section-label">Technology linked to tactical problems</h2>
+<p class="an-lede">Each cell counts items that are about that technology and bear on that tactical problem. Darker means more. Select a cell to see the items.</p>
+<div class="an-panel">
+  <div class="an-heat-wrap"><table class="an-heat" id="an-heat"></table></div>
+  <div class="an-drill" id="an-drill" hidden></div>
+</div>
+
+<div class="an-two">
+  <section>
+    <h2 class="section-label">Activity over time</h2>
+    <div class="an-panel">
+      <div class="an-legend" id="an-time-legend"></div>
+      <div id="an-time"></div>
+      <details class="an-table"><summary>Show as table</summary><div id="an-time-table"></div></details>
+    </div>
+  </section>
+  <section>
+    <h2 class="section-label">Who acts</h2>
+    <div class="an-panel"><div id="an-actors"></div></div>
+  </section>
+</div>
+
+<div class="an-two">
+  <section>
+    <h2 class="section-label">Recurring systems</h2>
+    <div class="an-panel"><div id="an-systems"></div></div>
+  </section>
+  <section>
+    <h2 class="section-label">Where</h2>
+    <div class="an-panel"><div id="an-regions"></div></div>
+  </section>
+</div>
+
+<p class="fineprint">Tags are assigned when each issue is written and follow the confidence of the underlying reporting: a theme built mostly on <span class="tag tag-claimed">claimed</span> items is a trend in what the parties say, not necessarily in what happens. The tag list is in <code>_data/taxonomy.yml</code>.</p>
+
+<div class="an-tip" id="an-tip" role="tooltip" hidden></div>
+
+</div>
+
+<script id="an-data" type="application/json">
+{
+  "taxonomy": {{ site.data.taxonomy | jsonify }},
+  "issues": [
+  {%- for post in site.posts reversed -%}
+    {"issue": {{ post.issue | default: 0 }}, "date": {{ post.date | date: '%Y-%m-%d' | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "title": {{ post.title | jsonify }}, "items": {% if post.items %}{{ post.items | jsonify }}{% else %}[]{% endif %}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ]
+}
+</script>
+<script src="{{ '/assets/analysis.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
