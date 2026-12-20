@@ -1,49 +1,31 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Daily open-source digest</p>
-    <h1 class="display">The spectrum fight over Ukraine, <em>every morning.</em></h1>
-    <p class="lede">Electronic warfare, jamming, GNSS spoofing, drone EW, SIGINT and directed energy in the Russia-Ukraine war. Every item is sourced and tagged by confidence.</p>
-    <ul class="topics">
-      <li>Electronic warfare</li><li>GNSS jamming &amp; spoofing</li><li>Drone &amp; counter-drone EW</li><li>Satcom</li><li>SIGINT</li><li>Directed energy</li>
-    </ul>
-  </div>
-</section>
-
 {%- assign latest = site.posts.first -%}
-{%- if latest -%}
-<section class="wrap">
-  <p class="section-label">Latest issue</p>
-  <a class="feature" href="{{ latest.url | relative_url }}">
-    <div class="feature-meta">
-      <span class="issue-no">Issue {{ latest.issue | prepend: '00' | slice: -3, 3 }}</span>
-      <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%A %-d %B %Y" }}</time>
-    </div>
-    <h2>{{ latest.title }}</h2>
-    <p>{{ latest.summary }}</p>
-    {% include confidence.html post=latest %}
-    <span class="cta">Read the briefing →</span>
-  </a>
-</section>
-{%- endif -%}
+<div class="wrap home-top">
+  <p class="tagline">Daily open-source digest of electronic warfare, GNSS jamming, drone EW, SIGINT and directed energy in the Russia-Ukraine war.</p>
+</div>
+{%- if latest %}
+<div class="wrap">
+  {% include briefing.html post=latest link=true %}
+</div>
+{%- endif %}
 
-{%- if site.posts.size > 1 -%}
-<section class="wrap">
-  <p class="section-label">Archive</p>
+{%- if site.posts.size > 1 %}
+<section class="wrap archive">
+  <h2 class="section-label">Earlier issues</h2>
   <div class="cards">
-  {%- for post in site.posts offset: 1 -%}
+  {%- for post in site.posts offset: 1 limit: 12 %}
     <a class="card" href="{{ post.url | relative_url }}">
-      <div class="feature-meta">
+      <div class="card-meta">
         <span class="issue-no">#{{ post.issue | prepend: '00' | slice: -3, 3 }}</span>
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
       </div>
       <h3>{{ post.title }}</h3>
-      <p>{{ post.summary | truncate: 180 }}</p>
+      <p>{{ post.summary | truncate: 160 }}</p>
       {% include confidence.html post=post %}
     </a>
-  {%- endfor -%}
+  {%- endfor %}
   </div>
 </section>
-{%- endif -%}
+{%- endif %}
