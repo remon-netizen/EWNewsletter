@@ -2,7 +2,8 @@
 
 Daily open-source digest of electromagnetic operations (EW, GNSS jamming/spoofing, drone EW, SIGINT, satcom, directed energy) in the Russia-Ukraine war. Built with Jekyll and published with GitHub Pages.
 
-- New issue = a new file in `_posts/YYYY-MM-DD-issue-NNN.md` using `layout: issue`.
+- New issue = a new file in `_posts/YYYY-MM-DD-issue-NNN.md` using `layout: issue`, with `title`, `issue`, `description` (one-line summary, also used in RSS) and `items:`.
+- `ruby scripts/check_issues.rb` checks every issue's format and tags. The deploy workflow runs it first and stops if it fails, so the live site keeps the last good version.
 - Pushing to `main` rebuilds the site via `.github/workflows/pages.yml`.
 - Enable Pages: Settings → Pages → Source: **GitHub Actions**.
 
@@ -20,6 +21,7 @@ items:
     actors: [ukraine]                                                    # who carries out the activity
     regions: [front-unspecified]                                         # keys from taxonomy regions
     systems: [Volna Kupol Garant, Starlink]                              # named systems; reuse earlier spellings
+    date: "2026-12-17"                                                   # when the source reported it (quoted, YYYY-MM-DD)
 ```
 
-Bottom line and Watch list bullets are not items. Only use keys that exist in `_data/taxonomy.yml`; add a key there first if a new one is needed.
+Bottom line and Watch list bullets are not items. The Analysis tab dates each item by its `date`, so catch-up issues spread over the weeks they cover; Rising and Fading labels only appear after 14 issues and with 3 or more items behind them. Only use keys that exist in `_data/taxonomy.yml`; add a key there first if a new one is needed.

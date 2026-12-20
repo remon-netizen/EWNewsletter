@@ -19,19 +19,23 @@
     return (g[key] && g[key].label) || key;
   }
   function arr(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
-  function parseDate(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function parseDate(s) { var m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(s)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; }
   function fmtDate(t, long) {
     return new Date(t).toLocaleDateString('en-GB', long ? { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'short', timeZone: 'UTC' });
   }
   function weekStart(t) { var d = new Date(t).getUTCDay(); return t - ((d + 6) % 7) * DAY; }
 
-  /* Flatten issues into items, each with its date and a link to its tile on the issue page */
+  /* Flatten issues into items, each with its date and a link to its tile on the issue page.
+     An item's own date (when the event was reported) wins over its issue's date, so catch-up
+     issues that cover several weeks do not pile everything onto one day. */
   var ALL = [];
   raw.issues.forEach(function (iss) {
-    var t = parseDate(iss.date), seen = {};
+    var it_t = parseDate(iss.date), seen = {};
     (iss.items || []).forEach(function (it) {
       var sec = slug(it.section || '');
       seen[sec] = (seen[sec] || 0) + 1;
+      var t = it.date ? parseDate(it.date) : NaN;
+      if (isNaN(t)) t = it_t;
       ALL.push({
         title: it.title, conf: it.confidence || '', domain: it.domain || 'other',
         tactics: arr(it.tactics), actors: arr(it.actors), regions: arr(it.regions), systems: arr(it.systems),
@@ -41,6 +45,9 @@
   });
   var ISSUES = raw.issues.filter(function (i) { return (i.items || []).length; });
   var NOW = ALL.reduce(function (m, i) { return Math.max(m, i.t); }, 0);
+  /* Trend labels need a run of daily issues and a few items behind them, or one story flips a label */
+  var MIN_ISSUES = 14, MIN_ITEMS = 3;
+  var TRENDS_ON = ISSUES.length >= MIN_ISSUES;
 
   var tip = document.getElementById('an-tip');
   function showTip(e, html) {
@@ -55,6 +62,13 @@
     var el = e.target.closest && e.target.closest('[data-tip]');
     if (el) showTip(e, el.getAttribute('data-tip')); else hideTip();
   });
+  /* Touch screens have no hover: a tap shows the tooltip, a tap elsewhere hides it */
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    var el = e.target.closest && e.target.closest('[data-tip]');
+    if (el) showTip(e, el.getAttribute('data-tip')); else hideTip();
+  });
+  addEventListener('scroll', function () { if (!tip.hidden && matchMedia('(hover: none)').matches) hideTip(); }, { passive: true });
 
   function count(items, key) {
     var m = {};
@@ -90,6 +104,7 @@
       if (age < 14) a++; else if (age < 28) b++; else ever++;
     });
     if (!a && !b) return { k: 'quiet', l: 'Quiet', n: 'Nothing in the last 28 days' };
+    if (a + b < MIN_ITEMS) return { k: 'quiet', l: 'Too few items', n: a + ' in the last 14 days, ' + b + ' in the 14 before: too few to call a trend' };
     if (!b) return ever ? { k: 'up', l: 'Returning', n: a + ' in the last 14 days, none in the 14 before' }
                         : { k: 'new', l: 'New', n: 'First seen in the last 14 days' };
     var note = a + ' in the last 14 days vs ' + b + ' in the 14 before';
@@ -124,9 +139,9 @@
       '<div><b>' + Object.keys(sys).length + '</b><span>named systems</span></div>' +
       '<div class="an-stat-wide"><b>' + (tact[0] ? esc(label('tactics', tact[0])) : '–') + '</b><span>most reported tactical problem</span></div>';
     var bl = document.getElementById('an-baseline');
-    bl.hidden = ISSUES.length >= 7;
+    bl.hidden = TRENDS_ON;
     bl.textContent = 'Only ' + ISSUES.length + ' issue' + (ISSUES.length === 1 ? '' : 's') +
-      ' so far, so these are first signals rather than trends. Patterns firm up after two to three weeks of daily issues.';
+      ' so far, so these are first signals rather than trends. Rising and fading labels appear after ' + MIN_ISSUES + ' daily issues.';
   }
 
   function renderTactics(items, wk) {
@@ -143,7 +158,7 @@
       var latest = its.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, 3);
       return '<article class="an-tac"><header><h3>' + esc(label('tactics', k)) + '</h3><span class="an-n">' + its.length + '</span></header>' +
         '<p class="an-desc">' + esc(def.desc || '') + '</p>' +
-        '<div class="an-row"><span class="an-trend an-' + tr.k + '" data-tip="' + esc(tr.n) + '">' + tr.l + '</span>' + spark(its, wk) + '</div>' +
+        '<div class="an-row">' + (TRENDS_ON ? '<span class="an-trend an-' + tr.k + '" data-tip="' + esc(tr.n) + '">' + tr.l + '</span>' : '<span class="an-trend an-quiet" data-tip="' + esc('Trend labels appear once there are ' + MIN_ISSUES + ' daily issues') + '">Building baseline</span>') + spark(its, wk) + '</div>' +
         mix(its) +
         '<p class="an-sub">Technology</p><div class="an-chips">' + sorted(dom).map(function (d) { return '<span>' + esc(label('domains', d)) + ' <b>' + dom[d] + '</b></span>'; }).join('') + '</div>' +
         (Object.keys(sys).length ? '<p class="an-sub">Systems</p><div class="an-chips">' + sorted(sys).slice(0, 5).map(function (s) { return '<span>' + esc(s) + (sys[s] > 1 ? ' <b>' + sys[s] + '</b>' : '') + '</span>'; }).join('') + '</div>' : '') +
