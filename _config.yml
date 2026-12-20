@@ -1,0 +1,10 @@
+title: "EMO Watch: Ukraine/Russia"
+description: "A daily open-source digest of electromagnetic operations in the Russia-Ukraine war: electronic warfare, jamming, GNSS spoofing, drone EW, SIGINT and the spectrum fight."
+baseurl: "/EWNewsletter"
+url: "https://remon-netizen.github.io"
+timezone: Europe/Amsterdam
+markdown: kramdown
+permalink: /issues/:year/:month/:day/
+plugins:
+  - jekyll-feed
+exclude: [README.md, scripts]

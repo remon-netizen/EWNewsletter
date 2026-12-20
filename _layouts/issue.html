@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="issue">
+  <p class="meta">Issue {{ page.issue }} · {{ page.date | date: "%A %-d %B %Y" }}{% if page.coverage %} · covering {{ page.coverage }}{% endif %}</p>
+  <h1>{{ page.title }}</h1>
+  {{ content }}
+</article>
+<nav class="pager">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.date | date: "%-d %b" }}</a>{% endif %}
+  {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.date | date: "%-d %b" }} →</a>{% endif %}
+</nav>

@@ -1,0 +1,19 @@
+:root{--fg:#1b1f24;--muted:#5b6570;--accent:#0b6bcb;--bg:#fbfbfa;--line:#e3e5e8}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e8eb;--muted:#9aa4ae;--accent:#5aa9ff;--bg:#121417;--line:#2a2e33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Iowan Old Style",serif}
+header.site,main,footer.site{max-width:44rem;margin:0 auto;padding:1rem 1.25rem}
+header.site{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}
+.brand{font:700 1.1rem system-ui,sans-serif;color:var(--fg);text-decoration:none}
+nav a{font:0.9rem system-ui,sans-serif;margin-left:1rem;color:var(--muted)}
+a{color:var(--accent)}
+h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.25}
+h2{margin-top:2rem;border-bottom:1px solid var(--line);padding-bottom:.25rem;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em}
+.meta,.date{font:0.85rem system-ui,sans-serif;color:var(--muted)}
+.lede{color:var(--muted)}
+ul.issues{list-style:none;padding:0}
+ul.issues li{padding:.75rem 0;border-bottom:1px solid var(--line)}
+ul.issues p{margin:.25rem 0 0;color:var(--muted);font-size:.95rem}
+.tag{font:600 .7rem system-ui,sans-serif;text-transform:uppercase;padding:.1rem .4rem;border-radius:3px;border:1px solid var(--muted);color:var(--muted);vertical-align:middle}
+.pager{display:flex;justify-content:space-between;max-width:44rem;margin:0 auto;padding:1rem 1.25rem;font-family:system-ui,sans-serif}
+footer.site{border-top:1px solid var(--line);font:0.8rem system-ui,sans-serif;color:var(--muted)}
