@@ -1,0 +1,110 @@
+{%- comment -%}
+  Renders one issue as a "summary of the day" panel plus a grid of news tiles.
+  It reads the normal issue Markdown: "## Section" headings, items that start with
+  **Bold title.**, a confidence tag span, and a "Source:" / "Sources:" line.
+  Input: include.post, include.link (true on the home page to link the headline)
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign html = post.content -%}
+{%- assign sections = html | split: '<h2 id="' -%}
+{%- assign intro = sections.first | strip -%}
+{%- assign summary = '' -%}
+{%- assign watch = '' -%}
+{%- assign words = html | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+
+{%- capture tiles -%}
+{%- for sec in sections offset: 1 -%}
+  {%- assign id = sec | split: '"' | first -%}
+  {%- assign head = sec | split: '</h2>' | first -%}
+  {%- assign label = head | split: '">' | last -%}
+  {%- assign body = sec | remove_first: head | remove_first: '</h2>' -%}
+  {%- if id == 'bottom-line' -%}
+    {%- assign summary = body -%}
+  {%- elsif id == 'watch-list' -%}
+    {%- assign watch = body -%}
+  {%- else -%}
+    {%- assign items = body | split: '<p><strong>' -%}
+    {%- for item in items offset: 1 -%}
+      {%- assign title = item | split: '</strong>' | first -%}
+      {%- assign rest = item | remove_first: title | remove_first: '</strong>' | split: '</p>' | first -%}
+      {%- assign text = rest | split: '<span class="tag">' | first | strip -%}
+      {%- assign conf = '' -%}
+      {%- if rest contains 'class="tag">confirmed' -%}{%- assign conf = 'confirmed' -%}
+      {%- elsif rest contains 'class="tag">reported' -%}{%- assign conf = 'reported' -%}
+      {%- elsif rest contains 'class="tag">claimed' -%}{%- assign conf = 'claimed' -%}{%- endif -%}
+      {%- assign src = '' -%}
+      {%- if rest contains '</span>' -%}
+        {%- assign src = rest | split: '</span>' | last | strip | remove_first: 'Sources:' | remove_first: 'Source:' | strip -%}
+      {%- endif -%}
+      {%- assign words_i = text | strip_html | number_of_words -%}
+      <article class="tile{% if words_i > 70 %} tile-wide{% endif %}" data-topic="{{ id }}" id="{{ id }}-{{ forloop.index }}">
+        <div class="tile-top">
+          <span class="topic">{{ label }}</span>
+          {%- if conf != '' %}<span class="tag tag-{{ conf }}">{{ conf }}</span>{% endif %}
+        </div>
+        <h3>{{ title | remove: '</em>' | remove: '<em>' | strip | append: '§' | replace: '.§', '' | remove: '§' }}</h3>
+        <p>{{ text }}</p>
+        {%- if src != '' %}<div class="tile-src"><span>Source</span>{{ src }}</div>{% endif %}
+      </article>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+
+<section class="summary">
+  <div class="summary-main">
+    <p class="kicker">
+      <span class="live"><i></i>Summary of the day</span>
+      <span class="issue-no">Issue {{ post.issue | prepend: '00' | slice: -3, 3 }}</span>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%A %-d %B %Y" }}</time>
+      <span>{{ minutes }} min read</span>
+    </p>
+    {%- if include.link %}
+    <h1><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h1>
+    {%- else %}
+    <h1>{{ post.title }}</h1>
+    {%- endif %}
+    {% if post.coverage %}<p class="coverage">Covering {{ post.coverage }}</p>{% endif %}
+    {%- if summary != '' %}
+    <div class="bottom-line">{% include tags.html html=summary %}</div>
+    {%- elsif post.summary %}
+    <p class="bottom-text">{{ post.summary }}</p>
+    {%- endif %}
+    {% include confidence.html post=post %}
+  </div>
+  {%- if watch != '' or intro != '' %}
+  <aside class="summary-side">
+    {%- if watch != '' %}
+    <h2>Watch list</h2>
+    <div class="watch">{{ watch }}</div>
+    {%- endif %}
+    {%- if intro != '' %}<div class="note">{{ intro }}</div>{% endif %}
+  </aside>
+  {%- endif %}
+</section>
+
+<div class="filters" role="toolbar" aria-label="Filter by topic">
+  <button class="chip on" data-filter="all">All topics</button>
+  {%- for sec in sections offset: 1 -%}
+    {%- assign id = sec | split: '"' | first -%}
+    {%- unless id == 'bottom-line' or id == 'watch-list' -%}
+    {%- assign label = sec | split: '</h2>' | first | split: '">' | last -%}
+    <button class="chip" data-filter="{{ id }}" data-topic="{{ id }}"><i></i>{{ label }}</button>
+    {%- endunless -%}
+  {%- endfor -%}
+</div>
+
+<div class="tiles">{{ tiles }}</div>
+
+<script>
+document.querySelectorAll('.filters').forEach(function (bar) {
+  var tiles = bar.nextElementSibling.querySelectorAll('.tile');
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    bar.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
+    var f = b.dataset.filter;
+    tiles.forEach(function (t) { t.hidden = f !== 'all' && t.dataset.topic !== f; });
+  });
+});
+</script>

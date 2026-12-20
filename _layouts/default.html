@@ -12,23 +12,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% feed_meta %}
 </head>
 <body class="{% if page.url == "/" %}home{% else %}{{ page.layout }}{% endif %}">
   <header class="masthead">
-    <svg class="spectrum" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="sweep" x1="0" x2="1">
-          <stop offset="0" stop-color="#37e2b4" stop-opacity="0"/>
-          <stop offset=".5" stop-color="#37e2b4" stop-opacity=".9"/>
-          <stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <path class="trace t1" d="M0 120 L80 118 L120 104 L140 122 L210 116 L240 60 L262 124 L330 112 L380 118 L410 84 L430 120 L520 114 L560 30 L578 122 L640 116 L700 110 L730 70 L750 120 L830 118 L880 96 L900 122 L980 114 L1010 50 L1030 120 L1100 116 L1200 118"/>
-      <path class="trace t2" d="M0 132 L100 130 L170 124 L200 132 L300 126 L350 112 L380 130 L470 128 L520 118 L560 134 L660 128 L720 116 L760 132 L860 126 L940 120 L980 134 L1080 128 L1140 122 L1200 130"/>
-      <rect class="sweep" x="0" y="0" width="160" height="160" fill="url(#sweep)" opacity=".08"/>
-    </svg>
     <div class="bar">
       <a class="brand" href="{{ '/' | relative_url }}">
         <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
