@@ -96,11 +96,15 @@ button{font:inherit}
 [data-topic*="sigint"],[data-topic*="intelligence"]{--t:#0d9488}
 [data-topic*="radar"],[data-topic*="air-defence"],[data-topic*="air-defense"]{--t:#ca8a04}
 [data-topic*="nato"],[data-topic*="baltic"],[data-topic*="spillover"]{--t:#4f46e5}
+[data-topic*="ukraine"]{--t:#16a34a}
+[data-topic*="middle-east"],[data-topic*="red-sea"]{--t:#db2777}
+[data-topic*="pacific"],[data-topic*="asia"]{--t:#9333ea}
 @media (prefers-color-scheme:dark){[data-topic]{--t:#94a3b8}
 [data-topic*="drone"]{--t:#a78bfa}[data-topic*="strike"]{--t:#fb7185}[data-topic*="gnss"],[data-topic*="gps"]{--t:#22d3ee}
 [data-topic*="satell"],[data-topic*="satcom"],[data-topic*="starlink"]{--t:#60a5fa}[data-topic*="directed"],[data-topic*="laser"]{--t:#fb923c}
 [data-topic*="sigint"],[data-topic*="intelligence"]{--t:#2dd4bf}[data-topic*="radar"],[data-topic*="air-defence"],[data-topic*="air-defense"]{--t:#facc15}
-[data-topic*="nato"],[data-topic*="baltic"],[data-topic*="spillover"]{--t:#818cf8}}
+[data-topic*="nato"],[data-topic*="baltic"],[data-topic*="spillover"]{--t:#818cf8}
+[data-topic*="ukraine"]{--t:#4ade80}[data-topic*="middle-east"],[data-topic*="red-sea"]{--t:#f472b6}[data-topic*="pacific"],[data-topic*="asia"]{--t:#c084fc}}
 
 /* Filter chips */
 .filters{display:flex;gap:.5rem;overflow-x:auto;padding:.25rem 0 1rem;scrollbar-width:none}
@@ -197,7 +201,7 @@ footer .tag-confirmed{color:#4ade80}footer .tag-reported{color:#fbbf24}footer .t
 
 [data-cat]{--t:#64748b}
 [data-cat="analysis"]{--t:#7c3aed}[data-cat="press"]{--t:#2563eb}[data-cat="news"]{--t:#e11d48}
-[data-cat="gnss"]{--t:#0891b2}[data-cat="losses"]{--t:#ea580c}[data-cat="people"]{--t:#0d9488}
+[data-cat="gnss"]{--t:#0891b2}[data-cat="global"]{--t:#16a34a}[data-cat="losses"]{--t:#ea580c}[data-cat="people"]{--t:#0d9488}
 .src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(21rem,1fr));gap:1.1rem}
 .src-tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem 1.3rem 1rem;box-shadow:var(--shadow);overflow:hidden}
 .src-tile::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--t)}

@@ -2,6 +2,17 @@
 # The Analysis page counts these tags across issues, so only use the keys below.
 # Add a new key here (with a label and description) before using it in an issue.
 
+# Which conflict or theatre the item belongs to. One per item.
+# russia-ukraine covers the war itself and Russian or Belarusian EW that spills over onto NATO and neighbours.
+theatres:
+  russia-ukraine: { label: "Russia-Ukraine war", desc: "The war, and Russian or Belarusian interference spilling over onto NATO and neighbours" }
+  europe-nato:    { label: "Europe and NATO", desc: "European and NATO forces, exercises, procurement and incidents not tied to the war" }
+  middle-east:    { label: "Middle East", desc: "Israel, Iran, Gaza, Lebanon, Syria, Iraq, the Gulf and the Red Sea" }
+  indo-pacific:   { label: "Indo-Pacific", desc: "China, Taiwan, the Korean peninsula, Japan, South Asia and the wider Pacific" }
+  americas:       { label: "Americas", desc: "North, Central and South America" }
+  africa:         { label: "Africa", desc: "Conflicts and incidents in Africa, including the Sahel and Sudan" }
+  global:         { label: "Global or cross-theatre", desc: "Space, standards, industry and trends not tied to one theatre" }
+
 # What the item is about, technically. One per item.
 domains:
   satcom:            { label: "Satellite comms", desc: "Starlink, Starshield, military satcom and satcom jamming" }
@@ -45,8 +56,8 @@ tactics:
     label: "Hard kill complementing EW"
     desc: "Lasers, guns and interceptors taking over where jamming is no longer enough."
   nato-spillover:
-    label: "Spillover onto NATO and civilians"
-    desc: "Interference reaching civil aviation, shipping and NATO territory; grey-zone pressure."
+    label: "Spillover onto civilians and third countries"
+    desc: "Interference reaching civil aviation, shipping and neutral or NATO territory; grey-zone pressure."
   adaptation-cycle:
     label: "Adaptation and production race"
     desc: "How fast each side fields countermeasures and scales production."
@@ -57,9 +68,15 @@ actors:
   ukraine: { label: "Ukraine" }
   belarus: { label: "Belarus" }
   nato:    { label: "NATO and allies" }
+  china:   { label: "China" }
+  iran:    { label: "Iran and partners" }
+  israel:  { label: "Israel" }
+  north-korea: { label: "North Korea" }
+  india:   { label: "India" }
+  pakistan: { label: "Pakistan" }
   other:   { label: "Other or unknown" }
 
-# Where it happens. Use the most specific that fits; front-unspecified when no place is given.
+# Where it happens. Use the most specific that fits; front-unspecified when a Russia-Ukraine item gives no place.
 regions:
   kharkiv:             { label: "Kharkiv" }
   sumy:                { label: "Sumy" }
@@ -77,5 +94,15 @@ regions:
   belarus:             { label: "Belarus" }
   baltic:              { label: "Baltic and Kaliningrad" }
   nato-eastern-flank:  { label: "NATO eastern flank" }
+  europe-other:        { label: "Europe, elsewhere" }
+  middle-east:         { label: "Middle East" }
+  red-sea:             { label: "Red Sea and Gulf of Aden" }
+  persian-gulf:        { label: "Persian Gulf and Strait of Hormuz" }
+  east-asia:           { label: "East Asia and Taiwan Strait" }
+  south-china-sea:     { label: "South China Sea" }
+  south-asia:          { label: "South Asia" }
+  americas:            { label: "Americas" }
+  africa:              { label: "Africa" }
+  space:               { label: "Space" }
   front-unspecified:   { label: "Front, place not given" }
   general:             { label: "Not place-specific" }
