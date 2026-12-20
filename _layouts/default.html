@@ -4,23 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | truncate: 160 }}">
+  <meta name="description" content="{{ page.summary | default: site.description | strip_html | truncate: 160 }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ page.summary | default: site.description | strip_html | truncate: 200 }}">
+  <meta name="theme-color" content="#0a0f17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f17'/%3E%3Cpath d='M4 18h5l3-9 4 15 4-12 3 6h5' fill='none' stroke='%2337e2b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
   {% feed_meta %}
 </head>
-<body>
-  <header class="site">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav>
-      <a href="{{ '/' | relative_url }}">Issues</a>
-      <a href="{{ '/sources/' | relative_url }}">Sources</a>
-      <a href="{{ '/about/' | relative_url }}">About</a>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    </nav>
+<body class="{% if page.url == "/" %}home{% else %}{{ page.layout }}{% endif %}">
+  <header class="masthead">
+    <svg class="spectrum" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sweep" x1="0" x2="1">
+          <stop offset="0" stop-color="#37e2b4" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#37e2b4" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="trace t1" d="M0 120 L80 118 L120 104 L140 122 L210 116 L240 60 L262 124 L330 112 L380 118 L410 84 L430 120 L520 114 L560 30 L578 122 L640 116 L700 110 L730 70 L750 120 L830 118 L880 96 L900 122 L980 114 L1010 50 L1030 120 L1100 116 L1200 118"/>
+      <path class="trace t2" d="M0 132 L100 130 L170 124 L200 132 L300 126 L350 112 L380 130 L470 128 L520 118 L560 134 L660 128 L720 116 L760 132 L860 126 L940 120 L980 134 L1080 128 L1140 122 L1200 130"/>
+      <rect class="sweep" x="0" y="0" width="160" height="160" fill="url(#sweep)" opacity=".08"/>
+    </svg>
+    <div class="bar">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="wordmark">EMO&nbsp;Watch<small>Ukraine / Russia</small></span>
+      </a>
+      <nav>
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'issue' %} class="on"{% endif %}>Issues</a>
+        <a href="{{ '/sources/' | relative_url }}"{% if page.url == '/sources/' %} class="on"{% endif %}>Sources</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="on"{% endif %}>About</a>
+        <a class="rss" href="{{ '/feed.xml' | relative_url }}" title="RSS feed">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" fill="none" stroke="currentColor" stroke-width="2"/></svg>RSS
+        </a>
+      </nav>
+    </div>
   </header>
   <main>{{ content }}</main>
   <footer class="site">
-    Compiled from open sources. Claims are attributed and not independently verified. Links go to the original reporting.
+    <div class="foot-inner">
+      <p><strong>EMO Watch</strong> · Electromagnetic operations in the Russia-Ukraine war, from open sources.</p>
+      <p>Claims are attributed and not independently verified. Links go to the original reporting.</p>
+      <p class="legend"><span class="tag tag-confirmed">confirmed</span> multiple independent sources or visual evidence <span class="tag tag-reported">reported</span> one credible outlet <span class="tag tag-claimed">claimed</span> party to the conflict, unverified</p>
+    </div>
   </footer>
 </body>
 </html>

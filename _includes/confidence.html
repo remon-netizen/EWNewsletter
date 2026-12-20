@@ -1,0 +1,26 @@
+{%- comment -%} Confidence mix bar for one post. Input: include.post {%- endcomment -%}
+{%- assign c = include.post.content -%}
+{%- assign n_conf = c | split: '<span class="tag">confirmed</span>' | size | minus: 1 -%}
+{%- assign n_rep = c | split: '<span class="tag">reported</span>' | size | minus: 1 -%}
+{%- assign n_cla = c | split: '<span class="tag">claimed</span>' | size | minus: 1 -%}
+{%- comment -%} Bottom-line bullets repeat items below, so leave them out of the count {%- endcomment -%}
+{%- if c contains '<h2 id="bottom-line">' -%}
+  {%- assign bl = c | split: '<h2 id="bottom-line">' | last | split: '<h2' | first -%}
+  {%- assign b_conf = bl | split: '<span class="tag">confirmed</span>' | size | minus: 1 -%}
+  {%- assign b_rep = bl | split: '<span class="tag">reported</span>' | size | minus: 1 -%}
+  {%- assign b_cla = bl | split: '<span class="tag">claimed</span>' | size | minus: 1 -%}
+  {%- assign n_conf = n_conf | minus: b_conf -%}
+  {%- assign n_rep = n_rep | minus: b_rep -%}
+  {%- assign n_cla = n_cla | minus: b_cla -%}
+{%- endif -%}
+{%- assign n_all = n_conf | plus: n_rep | plus: n_cla -%}
+{%- if n_all > 0 -%}
+<div class="mix" title="{{ n_conf }} confirmed · {{ n_rep }} reported · {{ n_cla }} claimed">
+  <div class="mixbar">
+    {%- if n_conf > 0 %}<span class="m-confirmed" style="flex:{{ n_conf }}"></span>{% endif -%}
+    {%- if n_rep > 0 %}<span class="m-reported" style="flex:{{ n_rep }}"></span>{% endif -%}
+    {%- if n_cla > 0 %}<span class="m-claimed" style="flex:{{ n_cla }}"></span>{% endif -%}
+  </div>
+  <span class="mixlabel">{% if n_conf > 0 %}<i class="d-confirmed"></i>{{ n_conf }} confirmed {% endif %}{% if n_rep > 0 %}<i class="d-reported"></i>{{ n_rep }} reported {% endif %}{% if n_cla > 0 %}<i class="d-claimed"></i>{{ n_cla }} claimed{% endif %}</span>
+</div>
+{%- endif -%}
