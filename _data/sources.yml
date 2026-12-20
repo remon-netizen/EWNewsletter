@@ -36,6 +36,8 @@
     - {name: "V4RDE", url: "https://v4rde.io/", note: "Maritime intelligence, Baltic GNSS jamming analysis"}
     - {name: "ItaMilRadar", note: "OSINT project mapping GNSS interference from AirNav Radar data"}
     - {name: "GPS World", url: "https://www.gpsworld.com/", note: "GNSS industry news"}
+    - {name: "UKMTO", url: "https://www.ukmto.org/", note: "UK Maritime Trade Operations, weekly GNSS interference reports from ships"}
+    - {name: "Orca AI", note: "Maritime AI firm publishing ship GPS spoofing data"}
 - category: Global EW and spectrum
   slug: global
   blurb: Electromagnetic operations beyond Ukraine, worldwide.
