@@ -68,8 +68,8 @@
     {% if post.coverage %}<p class="coverage">Covering {{ post.coverage }}</p>{% endif %}
     {%- if summary != '' %}
     <div class="bottom-line">{% include tags.html html=summary %}</div>
-    {%- elsif post.summary %}
-    <p class="bottom-text">{{ post.summary }}</p>
+    {%- elsif post.description or post.summary %}
+    <p class="bottom-text">{{ post.description | default: post.summary }}</p>
     {%- endif %}
     {% include confidence.html post=post %}
   </div>

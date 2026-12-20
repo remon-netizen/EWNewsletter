@@ -17,6 +17,7 @@
     - {name: "Defense News", url: "https://www.defensenews.com/", note: "International defence reporting"}
     - {name: "The War Zone", url: "https://www.twz.com/", note: "In-depth military technology coverage"}
     - {name: "Breaking Defense", url: "https://breakingdefense.com/", note: "Defence industry and policy"}
+    - {name: "Stars and Stripes", url: "https://www.stripes.com/", note: "US military news, NATO and space"}
 - category: Ukrainian and independent news
   slug: news
   blurb: Fast reporting on strikes, official claims and frontline developments.
@@ -24,6 +25,7 @@
     - {name: "Kyiv Independent", url: "https://kyivindependent.com/", note: "English-language Ukrainian news"}
     - {name: "Kyiv Post", url: "https://www.kyivpost.com/", note: "English-language Ukrainian news"}
     - {name: "Ukrainska Pravda", url: "https://www.pravda.com.ua/eng/", note: "Ukrainian news"}
+    - {name: "Euromaidan Press", url: "https://euromaidanpress.com/", note: "English-language Ukrainian news and analysis"}
     - {name: "The Insider", url: "https://theins.press/en", note: "Independent Russian investigative outlet"}
 - category: GNSS interference data
   slug: gnss
@@ -31,6 +33,8 @@
   items:
     - {name: "GPSJam", url: "https://gpsjam.org/", note: "Daily GNSS interference map from ADS-B data"}
     - {name: "Flightradar24 GPS jamming map", url: "https://www.flightradar24.com/data/gps-jamming", note: "Aircraft navigation integrity map"}
+    - {name: "V4RDE", url: "https://v4rde.io/", note: "Maritime intelligence, Baltic GNSS jamming analysis"}
+    - {name: "ItaMilRadar", note: "OSINT project mapping GNSS interference from AirNav Radar data"}
     - {name: "GPS World", url: "https://www.gpsworld.com/", note: "GNSS industry news"}
 - category: Equipment losses
   slug: losses
