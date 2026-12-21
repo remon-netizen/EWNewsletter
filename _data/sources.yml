@@ -24,6 +24,7 @@
   items:
     - {name: "Kyiv Independent", url: "https://kyivindependent.com/", note: "English-language Ukrainian news"}
     - {name: "Kyiv Post", url: "https://www.kyivpost.com/", note: "English-language Ukrainian news"}
+    - {name: "Censor.NET", url: "https://censor.net/en/", note: "Ukrainian news, frequent EW strike and adviser reports"}
     - {name: "Ukrainska Pravda", url: "https://www.pravda.com.ua/eng/", note: "Ukrainian news"}
     - {name: "Euromaidan Press", url: "https://euromaidanpress.com/", note: "English-language Ukrainian news and analysis"}
     - {name: "The Insider", url: "https://theins.press/en", note: "Independent Russian investigative outlet"}
@@ -38,6 +39,7 @@
     - {name: "GPS World", url: "https://www.gpsworld.com/", note: "GNSS industry news"}
     - {name: "UKMTO", url: "https://www.ukmto.org/", note: "UK Maritime Trade Operations, weekly GNSS interference reports from ships"}
     - {name: "Orca AI", note: "Maritime AI firm publishing ship GPS spoofing data"}
+    - {name: "Baltic Monitor", url: "https://balticmonitor.eu/status/gps-interference", note: "Daily Baltic GNSS interference counts and airport figures"}
 - category: Global EW and spectrum
   slug: global
   blurb: Electromagnetic operations beyond Ukraine, worldwide.
