@@ -28,6 +28,8 @@
     - {name: "Ukrainska Pravda", url: "https://www.pravda.com.ua/eng/", note: "Ukrainian news"}
     - {name: "Euromaidan Press", url: "https://euromaidanpress.com/", note: "English-language Ukrainian news and analysis"}
     - {name: "The Insider", url: "https://theins.press/en", note: "Independent Russian investigative outlet"}
+    - {name: "Ukrinform", url: "https://www.ukrinform.net/", note: "Ukrainian state news agency"}
+    - {name: "TASS", url: "https://tass.com/", note: "Russian state news agency, used for Russian official claims"}
 - category: GNSS interference data
   slug: gnss
   blurb: Maps and data on GPS jamming and spoofing worldwide.
@@ -50,6 +52,8 @@
     - {name: "Inside GNSS", url: "https://insidegnss.com/", note: "GNSS resilience, jamming and spoofing"}
     - {name: "Windward", url: "https://windward.ai/", note: "Maritime GNSS spoofing and jamming analysis"}
     - {name: "OPSGROUP", url: "https://ops.group/", note: "Aviation GPS spoofing reports"}
+    - {name: "Reuters", url: "https://www.reuters.com/", note: "International news agency"}
+    - {name: "Seoul Economic Daily", url: "https://en.sedaily.com/", note: "South Korean business news, drone defence policy"}
 - category: Equipment losses
   slug: losses
   blurb: Visually confirmed losses, including EW and radar systems.
