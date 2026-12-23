@@ -17,6 +17,7 @@
     - {name: "Defense News", url: "https://www.defensenews.com/", note: "International defence reporting"}
     - {name: "The War Zone", url: "https://www.twz.com/", note: "In-depth military technology coverage"}
     - {name: "Breaking Defense", url: "https://breakingdefense.com/", note: "Defence industry and policy"}
+    - {name: "The Defense Post", url: "https://thedefensepost.com/", note: "International defence news and procurement"}
     - {name: "Stars and Stripes", url: "https://www.stripes.com/", note: "US military news, NATO and space"}
 - category: Ukrainian and independent news
   slug: news
