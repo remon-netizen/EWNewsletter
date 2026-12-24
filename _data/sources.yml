@@ -18,6 +18,7 @@
     - {name: "The War Zone", url: "https://www.twz.com/", note: "In-depth military technology coverage"}
     - {name: "Breaking Defense", url: "https://breakingdefense.com/", note: "Defence industry and policy"}
     - {name: "The Defense Post", url: "https://thedefensepost.com/", note: "International defence news and procurement"}
+    - {name: "Via Satellite", url: "https://www.satellitetoday.com/", note: "Satellite industry and military satcom news"}
     - {name: "Stars and Stripes", url: "https://www.stripes.com/", note: "US military news, NATO and space"}
 - category: Ukrainian and independent news
   slug: news
@@ -54,6 +55,8 @@
     - {name: "Windward", url: "https://windward.ai/", note: "Maritime GNSS spoofing and jamming analysis"}
     - {name: "OPSGROUP", url: "https://ops.group/", note: "Aviation GPS spoofing reports"}
     - {name: "Reuters", url: "https://www.reuters.com/", note: "International news agency"}
+    - {name: "Al Jazeera", url: "https://www.aljazeera.com/", note: "International news"}
+    - {name: "Korea JoongAng Daily", url: "https://www.koreajoongangdaily.com/", note: "South Korean news, defence procurement"}
     - {name: "Seoul Economic Daily", url: "https://en.sedaily.com/", note: "South Korean business news, drone defence policy"}
 - category: Equipment losses
   slug: losses
