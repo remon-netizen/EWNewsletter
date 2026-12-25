@@ -18,6 +18,7 @@
     - {name: "The War Zone", url: "https://www.twz.com/", note: "In-depth military technology coverage"}
     - {name: "Breaking Defense", url: "https://breakingdefense.com/", note: "Defence industry and policy"}
     - {name: "The Defense Post", url: "https://thedefensepost.com/", note: "International defence news and procurement"}
+    - {name: "Defence Blog", url: "https://defence-blog.com/", note: "Military technology and procurement news"}
     - {name: "Via Satellite", url: "https://www.satellitetoday.com/", note: "Satellite industry and military satcom news"}
     - {name: "Stars and Stripes", url: "https://www.stripes.com/", note: "US military news, NATO and space"}
 - category: Ukrainian and independent news
