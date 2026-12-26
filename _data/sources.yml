@@ -21,6 +21,7 @@
     - {name: "Defence Blog", url: "https://defence-blog.com/", note: "Military technology and procurement news"}
     - {name: "Via Satellite", url: "https://www.satellitetoday.com/", note: "Satellite industry and military satcom news"}
     - {name: "Stars and Stripes", url: "https://www.stripes.com/", note: "US military news, NATO and space"}
+    - {name: "Counter Drone Post", url: "https://counterdronepost.com/", note: "Counter-drone contracts and technology worldwide"}
 - category: Ukrainian and independent news
   slug: news
   blurb: Fast reporting on strikes, official claims and frontline developments.
