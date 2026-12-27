@@ -22,6 +22,8 @@
     - {name: "Via Satellite", url: "https://www.satellitetoday.com/", note: "Satellite industry and military satcom news"}
     - {name: "Stars and Stripes", url: "https://www.stripes.com/", note: "US military news, NATO and space"}
     - {name: "Counter Drone Post", url: "https://counterdronepost.com/", note: "Counter-drone contracts and technology worldwide"}
+    - {name: "Zone Militaire (Opex360)", url: "https://www.opex360.com/", note: "French defence news and procurement"}
+    - {name: "DroneXL", url: "https://dronexl.co/", note: "Drone and counter-drone news"}
 - category: Ukrainian and independent news
   slug: news
   blurb: Fast reporting on strikes, official claims and frontline developments.
@@ -33,6 +35,7 @@
     - {name: "Euromaidan Press", url: "https://euromaidanpress.com/", note: "English-language Ukrainian news and analysis"}
     - {name: "The Insider", url: "https://theins.press/en", note: "Independent Russian investigative outlet"}
     - {name: "Ukrinform", url: "https://www.ukrinform.net/", note: "Ukrainian state news agency"}
+    - {name: "UNN", url: "https://unn.ua/en", note: "Ukrainian news agency"}
     - {name: "TASS", url: "https://tass.com/", note: "Russian state news agency, used for Russian official claims"}
 - category: GNSS interference data
   slug: gnss
