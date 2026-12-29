@@ -24,6 +24,8 @@
     - {name: "Counter Drone Post", url: "https://counterdronepost.com/", note: "Counter-drone contracts and technology worldwide"}
     - {name: "Zone Militaire (Opex360)", url: "https://www.opex360.com/", note: "French defence news and procurement"}
     - {name: "DroneXL", url: "https://dronexl.co/", note: "Drone and counter-drone news"}
+    - {name: "Drone Front", url: "https://dronefront.com/", note: "Drone warfare news worldwide"}
+    - {name: "Clash Report", url: "https://clashreport.com/", note: "Conflict footage and reporting, incl. Sudan"}
 - category: Ukrainian and independent news
   slug: news
   blurb: Fast reporting on strikes, official claims and frontline developments.
