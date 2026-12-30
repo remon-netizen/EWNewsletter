@@ -25,6 +25,7 @@
     - {name: "Zone Militaire (Opex360)", url: "https://www.opex360.com/", note: "French defence news and procurement"}
     - {name: "DroneXL", url: "https://dronexl.co/", note: "Drone and counter-drone news"}
     - {name: "Drone Front", url: "https://dronefront.com/", note: "Drone warfare news worldwide"}
+    - {name: "Defence24", url: "https://defence24.pl/", note: "Polish defence news and procurement"}
     - {name: "Clash Report", url: "https://clashreport.com/", note: "Conflict footage and reporting, incl. Sudan"}
 - category: Ukrainian and independent news
   slug: news
@@ -63,6 +64,7 @@
     - {name: "OPSGROUP", url: "https://ops.group/", note: "Aviation GPS spoofing reports"}
     - {name: "Reuters", url: "https://www.reuters.com/", note: "International news agency"}
     - {name: "Al Jazeera", url: "https://www.aljazeera.com/", note: "International news"}
+    - {name: "Anadolu Agency", url: "https://www.aa.com.tr/en", note: "Turkish state news agency, Middle East coverage"}
     - {name: "Korea JoongAng Daily", url: "https://www.koreajoongangdaily.com/", note: "South Korean news, defence procurement"}
     - {name: "Seoul Economic Daily", url: "https://en.sedaily.com/", note: "South Korean business news, drone defence policy"}
 - category: Equipment losses
