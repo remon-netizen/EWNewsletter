@@ -28,6 +28,9 @@
     - {name: "Defence24", url: "https://defence24.pl/", note: "Polish defence news and procurement"}
     - {name: "IDRW", url: "https://idrw.org/", note: "Indian defence news and procurement"}
     - {name: "InSight Crime", url: "https://insightcrime.org/", note: "Organised crime in Latin America, incl. gang drone use"}
+    - {name: "The Aviationist", url: "https://theaviationist.com/", note: "Military aviation news and imagery"}
+    - {name: "NextGen Defense", url: "https://nextgendefense.com/", note: "Defence technology news"}
+    - {name: "Dronewatch", url: "https://www.dronewatch.eu/", note: "European drone news and regulation"}
     - {name: "Clash Report", url: "https://clashreport.com/", note: "Conflict footage and reporting, incl. Sudan"}
 - category: Ukrainian and independent news
   slug: news
@@ -41,6 +44,8 @@
     - {name: "The Insider", url: "https://theins.press/en", note: "Independent Russian investigative outlet"}
     - {name: "Ukrinform", url: "https://www.ukrinform.net/", note: "Ukrainian state news agency"}
     - {name: "RBC-Ukraine", url: "https://newsukraine.rbc.ua/", note: "Ukrainian news agency"}
+    - {name: "Interfax-Ukraine", url: "https://en.interfax.com.ua/", note: "Ukrainian news agency"}
+    - {name: "LB.ua", url: "https://en.lb.ua/", note: "Ukrainian news and interviews"}
     - {name: "UNN", url: "https://unn.ua/en", note: "Ukrainian news agency"}
     - {name: "TASS", url: "https://tass.com/", note: "Russian state news agency, used for Russian official claims"}
 - category: GNSS interference data
