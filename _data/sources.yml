@@ -75,6 +75,8 @@
     - {name: "Anadolu Agency", url: "https://www.aa.com.tr/en", note: "Turkish state news agency, Middle East coverage"}
     - {name: "Korea JoongAng Daily", url: "https://www.koreajoongangdaily.com/", note: "South Korean news, defence procurement"}
     - {name: "Seoul Economic Daily", url: "https://en.sedaily.com/", note: "South Korean business news, drone defence policy"}
+    - {name: "Arab Times", url: "https://www.arabtimesonline.com/", note: "Kuwaiti English-language daily, Gulf coverage"}
+    - {name: "Iran International", url: "https://www.iranintl.com/en", note: "London-based Persian and English news on Iran"}
 - category: Equipment losses
   slug: losses
   blurb: Visually confirmed losses, including EW and radar systems.
